@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Add New Phone</h1>
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="brand" class="form-label">Brand</label>
+                <input type="text" class="form-control" id="brand" name="brand" required 
+                       value="{{ form_data.brand if form_data }}">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="model" class="form-label">Model</label>
+                <input type="text" class="form-control" id="model" name="model" required
+                       value="{{ form_data.model if form_data }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label for="condition" class="form-label">Condition</label>
+                <select class="form-select" id="condition" name="condition" required>
+                    <option value="New" {% if form_data and form_data.condition == 'New' %}selected{% endif %}>New</option>
+                    <option value="Good" {% if form_data and form_data.condition == 'Good' %}selected{% endif %}>Good</option>
+                    <option value="Scrap" {% if form_data and form_data.condition == 'Scrap' %}selected{% endif %}>Scrap</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label for="storage" class="form-label">Storage</label>
+                <input type="text" class="form-control" id="storage" name="storage" required
+                       value="{{ form_data.storage if form_data }}">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label for="color" class="form-label">Color</label>
+                <input type="text" class="form-control" id="color" name="color" required
+                       value="{{ form_data.color if form_data }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="stock" class="form-label">Stock Quantity</label>
+                <input type="number" class="form-control" id="stock" name="stock" min="0" required
+                       value="{{ form_data.stock if form_data }}">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="cost_price" class="form-label">Cost Price ($)</label>
+                <input type="number" step="0.01" class="form-control" id="cost_price" name="cost_price" min="0" required
+                       value="{{ form_data.cost_price if form_data }}">
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Phone</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

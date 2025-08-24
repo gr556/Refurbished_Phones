@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1><i class="fas fa-boxes"></i> Phone Inventory</h1>
+    <p class="text-muted">Manage your refurbished phone inventory across multiple platforms</p>
+</div>
+
+<div class="search-section">
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search by model or brand..." 
+               name="search" value="{{ search_query }}">
+        
+        <select class="filter-select" name="condition">
+            <option value="">All Conditions</option>
+            <option value="New" {% if condition_filter == 'New' %}selected{% endif %}>New</option>
+            <option value="Good" {% if condition_filter == 'Good' %}selected{% endif %}>Good</option>
+            <option value="Scrap" {% if condition_filter == 'Scrap' %}selected{% endif %}>Scrap</option>
+        </select>
+        
+        <button class="search-btn" type="submit">
+            <i class="fas fa-search"></i> Search
+        </button>
+    </div>
+    
+    <div class="mt-3 text-end">
+        <a href="{{ url_for('add_phone') }}" class="add-phone-btn">
+            <i class="fas fa-plus"></i> Add New Phone
+        </a>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Model</th>
+                <th>Brand</th>
+                <th>Condition</th>
+                <th>Specifications</th>
+                <th>Stock</th>
+                <th>Cost Price</th>
+                <th>Platform Prices</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for phone in phones %}
+            <tr>
+                <td><strong>#{{ phone.id }}</strong></td>
+                <td>{{ phone.model }}</td>
+                <td>
+                    <span class="badge bg-primary">{{ phone.brand }}</span>
+                </td>
+                <td>
+                    <span class="badge {% if phone.condition == 'New' %}bg-success{% elif phone.condition == 'Good' %}bg-warning{% else %}bg-secondary{% endif %}">
+                        {{ phone.condition }}
+                    </span>
+                </td>
+                <td>{{ phone.storage }}, {{ phone.color }}</td>
+                <td>
+                    {% if phone.stock > 0 %}
+                        <span class="badge bg-success">
+                            <i class="fas fa-check"></i> {{ phone.stock }} in stock
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger">
+                            <i class="fas fa-times"></i> Out of stock
+                        </span>
+                    {% endif %}
+                </td>
+                <td><strong>${{ phone.cost_price }}</strong></td>
+                <td>
+                    <div class="dropdown">
+                        <button class="btn btn-platform btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-store"></i> View Prices
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-platform-x text-primary"></i> Platform X: ${{ phone.platform_prices.X }}
+                                <br><small>{{ phone.map_condition_to_platform('X') }}</small>
+                            </a></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-platform-y text-success"></i> Platform Y: ${{ phone.platform_prices.Y }}
+                                <br><small>{{ phone.map_condition_to_platform('Y') }}</small>
+                            </a></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-platform-z text-info"></i> Platform Z: ${{ phone.platform_prices.Z }}
+                                <br><small>{{ phone.map_condition_to_platform('Z') }}</small>
+                            </a></li>
+                        </ul>
+                    </div>
+                </td>
+                <td>
+                    <div class="action-buttons">
+                        <a href="{{ url_for('list_phone', phone_id=phone.id, platform='X') }}" 
+                           class="btn btn-platform btn-sm {% if phone.stock <= 0 %}disabled{% endif %}" 
+                           title="List on Platform X">
+                            <i class="fas fa-x"></i> X
+                        </a>
+                        <a href="{{ url_for('list_phone', phone_id=phone.id, platform='Y') }}" 
+                           class="btn btn-platform btn-sm {% if phone.stock <= 0 %}disabled{% endif %}" 
+                           title="List on Platform Y">
+                            <i class="fas fa-y"></i> Y
+                        </a>
+                        <a href="{{ url_for('list_phone', phone_id=phone.id, platform='Z') }}" 
+                           class="btn btn-platform btn-sm {% if phone.stock <= 0 %}disabled{% endif %}" 
+                           title="List on Platform Z">
+                            <i class="fas fa-z"></i> Z
+                        </a>
+                        <a href="{{ url_for('edit_phone', phone_id=phone.id) }}" 
+                           class="btn btn-edit btn-sm">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="{{ url_for('delete_phone', phone_id=phone.id) }}" 
+                           class="btn btn-delete btn-sm" 
+                           onclick="return confirm('Are you sure you want to delete this phone?')">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9" class="text-center py-5">
+                    <div class="empty-state">
+                        <i class="fas fa-box-open fa-3x"></i>
+                        <h4>No phones found</h4>
+                        <p>Add your first phone to get started</p>
+                        <a href="{{ url_for('add_phone') }}" class="add-phone-btn">
+                            <i class="fas fa-plus"></i> Add First Phone
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

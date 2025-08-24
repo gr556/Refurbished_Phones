@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Edit Phone</h1>
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="brand" class="form-label">Brand</label>
+                <input type="text" class="form-control" id="brand" name="brand" value="{{ phone.brand }}" required>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="model" class="form-label">Model</label>
+                <input type="text" class="form-control" id="model" name="model" value="{{ phone.model }}" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label for="condition" class="form-label">Condition</label>
+                <select class="form-select" id="condition" name="condition" required>
+                    <option value="New" {% if phone.condition == 'New' %}selected{% endif %}>New</option>
+                    <option value="Good" {% if phone.condition == 'Good' %}selected{% endif %}>Good</option>
+                    <option value="Scrap" {% if phone.condition == 'Scrap' %}selected{% endif %}>Scrap</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label for="storage" class="form-label">Storage</label>
+                <input type="text" class="form-control" id="storage" name="storage" value="{{ phone.storage }}" required>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label for="color" class="form-label">Color</label>
+                <input type="text" class="form-control" id="color" name="color" value="{{ phone.color }}" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="stock" class="form-label">Stock Quantity</label>
+                <input type="number" class="form-control" id="stock" name="stock" value="{{ phone.stock }}" min="0" required>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label for="cost_price" class="form-label">Cost Price ($)</label>
+                <input type="number" step="0.01" class="form-control" id="cost_price" name="cost_price" value="{{ phone.cost_price }}" min="0" required>
+            </div>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Phone</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
